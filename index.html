@@ -453,6 +453,41 @@
     })();
   </script>
 
+  <style>
+    .nye-feature{background:radial-gradient(ellipse 60% 70% at 70% 30%,rgba(196,152,72,.14),transparent 70%),linear-gradient(#0b0d13,#101624 50%,#0b0d13);border-top:2px solid var(--gold2);border-bottom:2px solid var(--gold2);padding:4rem 3rem;}
+    .nye-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:3.5rem;align-items:center;}
+    .nye-poster img{width:100%;height:auto;display:block;border:1px solid rgba(196,152,72,.5);box-shadow:0 18px 50px rgba(0,0,0,.55);}
+    .nye-eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);}
+    .nye-feature h2{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(2.4rem,4.6vw,3.9rem);line-height:1.05;color:#F4F2EC;margin:.7rem 0 1.6rem;}
+    .nye-feature h2 em{font-style:italic;color:var(--gold2);}
+    .nye-line{display:flex;gap:1.25rem;align-items:baseline;padding:.8rem 0;border-top:1px solid rgba(196,152,72,.3);}
+    .nye-time{flex:0 0 6.2rem;font-weight:600;color:var(--gold2);font-size:1rem;}
+    .nye-what{color:#F4F2EC;font-family:'Playfair Display',serif;font-size:1.22rem;line-height:1.25;}
+    .nye-what small{display:block;font-family:inherit;font-family:'DM Sans',sans-serif;font-size:.85rem;color:rgba(244,242,236,.7);margin-top:.2rem;}
+    .nye-what.head{color:#ef4a3c;font-size:1.5rem;font-weight:700;}
+    .nye-note{margin-top:1.4rem;font-family:'Playfair Display',serif;font-style:italic;color:var(--gold2);font-size:1.08rem;line-height:1.5;}
+    .nye-actions{margin-top:1.7rem;display:flex;flex-wrap:wrap;gap:.8rem;}
+    @media(max-width:860px){.nye-feature{padding:3rem 1.25rem;} .nye-inner{grid-template-columns:1fr;gap:2rem;} .nye-poster{max-width:340px;margin:0 auto;} .nye-time{flex-basis:5.2rem;}}
+  </style>
+  <div class="nye-feature" id="nyeFeature">
+    <div class="nye-inner">
+      <a class="nye-poster" href="assets/event-nye-2026.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" width="1000" height="1414" src="assets/event-nye-2026.webp" alt="New Year's Eve Party at the Riverview Hotel - Thursday 31 December, $12 sunset cocktails 6.30 to 7.30pm, Soul Rise from 6.30pm, Unlimited Peppers - The Red Hot Chili Peppers Show from 9.30pm, DJ Djindu from midnight till late" /></a>
+      <div>
+        <div class="nye-eyebrow">Thursday 31 December &middot; From 6.30pm till late</div>
+        <h2>New Year&rsquo;s Eve <em>Party</em></h2>
+        <div class="nye-line"><div class="nye-time">6.30pm</div><div class="nye-what">Sunset Cocktail Specials<small>All cocktails $12 from 6.30 to 7.30pm</small></div></div>
+        <div class="nye-line"><div class="nye-time">6.30pm</div><div class="nye-what">Soul Rise<small>Live from 6.30 to 8.30pm</small></div></div>
+        <div class="nye-line"><div class="nye-time">9.30pm</div><div class="nye-what head">Unlimited Peppers<small>The Red Hot Chili Peppers Show</small></div></div>
+        <div class="nye-line" style="border-bottom:1px solid rgba(196,152,72,.3);"><div class="nye-time">Midnight</div><div class="nye-what">DJ Djindu<small>Till late</small></div></div>
+        <div class="nye-note">We&rsquo;re lighting up the venue and the river to bring in the New Year.</div>
+        <div class="nye-actions">
+          <button class="btn btn-gold" onclick="goTo('book')">Book a Table</button>
+          <button class="btn btn-outline-light" onclick="goTo('whatson')">What&rsquo;s On</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="pillars">
     <div class="pillar fade-up" onclick="goTo('food')"><h3>The Bistro</h3><p>Classic pub meals done right. Lunch and dinner seven days.</p><div class="pillar-arrow">View Menu →</div></div>
     <div class="pillar fade-up" style="transition-delay:.1s" onclick="goTo('drinks')"><h3>Drinks on Tap</h3><p>Cold ones on tap, local and international. Wines, spirits and cocktails.</p><div class="pillar-arrow">See Drinks →</div></div>
