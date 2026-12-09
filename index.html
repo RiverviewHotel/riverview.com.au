@@ -138,7 +138,7 @@
     .menu-section .section-label{color:var(--gold2);}
     .menu-section .section-label::before{background:var(--gold2);}
     .menu-tabs{display:flex;border-bottom:1px solid rgba(253,250,243,.12);margin:2rem 0;flex-wrap:wrap;}
-    .menu-tab{font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(253,250,243,.78);padding:.8rem 1.4rem;background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;}
+    .menu-tab{font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(253,250,243,.78);padding:.8rem 1.05rem;background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;}
     .menu-tab.active{color:var(--gold2);border-bottom-color:var(--gold2);}
     .menu-tab:hover:not(.active){color:var(--cream);}
     .menu-panel{display:none;}
@@ -149,6 +149,7 @@
     .mi-name{font-family:"Playfair Display",serif;font-size:1rem;color:var(--cream);}
     .mi-desc{font-size:.75rem;color:rgba(253,250,243,.38);margin-top:.18rem;}
     .mi-price{font-family:"Playfair Display",serif;font-size:.95rem;font-style:italic;color:var(--gold2);white-space:nowrap;}
+    .mi-tag{font-size:.68rem;letter-spacing:.1em;color:var(--gold2);text-transform:uppercase;}
     .menu-note{font-size:.74rem;color:rgba(253,250,243,.28);margin-top:2rem;font-style:italic;}
 
     /* DRINKS */
@@ -607,79 +608,106 @@
     <div class="section-label light">What's On the Menu</div>
     <h2 class="light">Fresh from the <em>Kitchen</em></h2>
     <div class="menu-tabs">
-      <button class="menu-tab active" onclick="switchTab(this,'starters')">Starters & Shares</button>
-      <button class="menu-tab" onclick="switchTab(this,'classics')">Pub Classics</button>
+      <button class="menu-tab active" onclick="switchTab(this,'starters')">Starters &amp; Shares</button>
+      <button class="menu-tab" onclick="switchTab(this,'salads')">Salads &amp; Bowls</button>
+      <button class="menu-tab" onclick="switchTab(this,'signatures')">Riverview Signatures</button>
       <button class="menu-tab" onclick="switchTab(this,'grill')">From the Grill</button>
+      <button class="menu-tab" onclick="switchTab(this,'favourites')">Pub Favourites</button>
       <button class="menu-tab" onclick="switchTab(this,'burgers')">Burgers</button>
       <button class="menu-tab" onclick="switchTab(this,'pizzas')">Pizzas</button>
-      <button class="menu-tab" onclick="switchTab(this,'kids')">Kids</button>
+      <button class="menu-tab" onclick="switchTab(this,'kids')">Kids &amp; Desserts</button>
+      <button class="menu-tab" onclick="switchTab(this,'specials')">Specials</button>
     </div>
 
     <div id="starters" class="menu-panel active">
-      <div class="menu-item"><div><div class="mi-name">Garlic bread</div></div><div class="mi-price">$9</div></div>
-      <div class="menu-item"><div><div class="mi-name">Cheesy garlic bread</div></div><div class="mi-price">$10</div></div>
-      <div class="menu-item"><div><div class="mi-name">Seasoned wedges</div><div class="mi-desc">Sour cream & sweet chilli</div></div><div class="mi-price">$16</div></div>
-      <div class="menu-item"><div><div class="mi-name">Bowl of fries</div></div><div class="mi-price">$10</div></div>
-      <div class="menu-item"><div><div class="mi-name">Chilli salt & pepper squid</div><div class="mi-desc">Lime aioli</div></div><div class="mi-price">$16</div></div>
-      <div class="menu-item"><div><div class="mi-name">Greek lamb pita</div><div class="mi-desc">Confit tomato, feta, tzatziki, fresh mint</div></div><div class="mi-price">$26</div></div>
-      <div class="menu-item"><div><div class="mi-name">Roasted cauliflower pita</div><div class="mi-desc">Indian spice, tomato, mozzarella, red onion, green chilli</div></div><div class="mi-price">$26</div></div>
-      <div class="menu-item"><div><div class="mi-name">Tacos (2)</div><div class="mi-desc">Crispy fish or chipotle prawns, warm tortillas, BBQ corn & tomato salsa, avo, lime</div></div><div class="mi-price">$26</div></div>
-      <div class="menu-item"><div><div class="mi-name">Grilled chicken salad</div><div class="mi-desc">Kipfler potato, BBQ corn, baby greens, cherry tomato, cucumber, pomegranate, feta, green goddess dressing</div></div><div class="mi-price">$26</div></div>
-      <div class="menu-item"><div><div class="mi-name">Oysters — Natural</div></div><div class="mi-price">6/$24 · 12/$38</div></div>
-      <div class="menu-item"><div><div class="mi-name">Oysters — Red onion cider vinaigrette</div></div><div class="mi-price">6/$26 · 12/$40</div></div>
-      <div class="menu-item"><div><div class="mi-name">Oysters — Kilpatrick</div></div><div class="mi-price">6/$28 · 12/$42</div></div>
+      <div class="menu-item"><div><div class="mi-name">Garlic bread</div><div class="mi-desc"><span class="mi-tag">DF V</span></div></div><div class="mi-price">$10</div></div>
+      <div class="menu-item"><div><div class="mi-name">Cheesy garlic bread</div><div class="mi-desc"><span class="mi-tag">V</span></div></div><div class="mi-price">$12</div></div>
+      <div class="menu-item"><div><div class="mi-name">Grilled local pita bread</div><div class="mi-desc">Hummus &amp; beetroot dip &nbsp;<span class="mi-tag">V</span></div></div><div class="mi-price">$14</div></div>
+      <div class="menu-item"><div><div class="mi-name">Bowl of fries</div><div class="mi-desc"><span class="mi-tag">GF V</span></div></div><div class="mi-price">$12</div></div>
+      <div class="menu-item"><div><div class="mi-name">Seasoned wedges</div><div class="mi-desc">Sour cream &amp; sweet chilli &nbsp;<span class="mi-tag">GF V</span></div></div><div class="mi-price">$16</div></div>
+      <div class="menu-item"><div><div class="mi-name">Chilli salt &amp; pepper squid</div><div class="mi-desc">Lime aioli &nbsp;<span class="mi-tag">GF DF (I)</span></div></div><div class="mi-price">$18</div></div>
+      <div class="menu-item"><div><div class="mi-name">Oysters — Natural</div><div class="mi-desc">Half dozen &nbsp;<span class="mi-tag">GF DF (A)</span></div></div><div class="mi-price">$28</div></div>
+      <div class="menu-item"><div><div class="mi-name">Oysters — Kilpatrick</div><div class="mi-desc">Half dozen &nbsp;<span class="mi-tag">GF DF (A)</span></div></div><div class="mi-price">$32</div></div>
     </div>
 
-    <div id="classics" class="menu-panel">
-      <div class="menu-item"><div><div class="mi-name">Chicken schnitzel</div><div class="mi-desc">House panko-crumbed schnitty, crispy fries, lemon, salad</div></div><div class="mi-price">$25</div></div>
-      <div class="menu-item"><div><div class="mi-name">Make it a parmy</div><div class="mi-desc">Local smoked leg ham, Napoli, three-cheese grill, crispy fries, salad</div></div><div class="mi-price">$28</div></div>
-      <div class="menu-item"><div><div class="mi-name">The Cane Cutter</div><div class="mi-desc">Schnitty topped with mushroom, onion, fresh tomato, grilled cheese</div></div><div class="mi-price">$28</div></div>
-      <div class="menu-item"><div><div class="mi-name">The Meat Lover</div><div class="mi-desc">Schnitty, Napoli, salami, chorizo, bacon, onion, cheese, BBQ sauce</div></div><div class="mi-price">$29</div></div>
-      <div class="menu-item"><div><div class="mi-name">Crunchy battered whiting</div><div class="mi-desc">Fries, salad, lemon, tartare</div></div><div class="mi-price">$27</div></div>
-      <div class="menu-item"><div><div class="mi-name">Fisherman's basket</div><div class="mi-desc">Tempura reef fish, squid rings, prawns, crumbed scallops, chips, salad, tartare, lemon</div></div><div class="mi-price">$32</div></div>
-      <div class="menu-item"><div><div class="mi-name">Pulled Mexican beef nachos</div><div class="mi-desc">Jalapeños, cheese, guacamole, salsa, sour cream or vegetarian Mexican beans</div></div><div class="mi-price">$24</div></div>
-      <div class="menu-item"><div><div class="mi-name">King prawn & chilli spaghetti</div><div class="mi-desc">Rich tomato confit, sambal, basil, lemon</div></div><div class="mi-price">$32</div></div>
-      <div class="menu-item"><div><div class="mi-name">Pulled beef ragout</div><div class="mi-desc">Penne, rich beef, tomato & mushroom stew, sour cream, rocket</div></div><div class="mi-price">$29</div></div>
-      <div class="menu-item"><div><div class="mi-name">Pot of steamed mussels</div><div class="mi-desc">Tomato, white wine, fresh herbs, charred Murwillumbah pita</div></div><div class="mi-price">$28</div></div>
-      <div class="menu-item"><div><div class="mi-name">Seafood platter</div><div class="mi-desc">Fisherman's basket, fresh prawns, garlic buttered bug tail, oysters natural or Kilpatrick</div></div><div class="mi-price">one $45 / two $70</div></div>
-      <div class="menu-item"><div><div class="mi-name">Chicken, prawn & avocado</div><div class="mi-desc">Marinated grilled chicken, garlic prawns, avocado, salad & chips</div></div><div class="mi-price">$32</div></div>
+    <div id="salads" class="menu-panel">
+      <div class="menu-item"><div><div class="mi-name">Grilled chicken salad</div><div class="mi-desc">Mixed leaves, avocado, cucumber, tomato, corn, feta, green goddess dressing &nbsp;<span class="mi-tag">GF</span></div></div><div class="mi-price">$28</div></div>
+      <div class="menu-item"><div><div class="mi-name">Roast pumpkin &amp; feta salad</div><div class="mi-desc">Baby leaves, cucumber, tomato, spicy smoked nuts, lemon dressing &nbsp;<span class="mi-tag">GF V</span></div></div><div class="mi-price">$26</div></div>
+      <div class="menu-item"><div><div class="mi-name">Add grilled chicken or three prawns (I)</div></div><div class="mi-price">+$6</div></div>
+      <div class="menu-item"><div><div class="mi-name">Karaage chicken bowl</div><div class="mi-desc">Jasmine rice, slaw, teriyaki, Japanese mayo</div></div><div class="mi-price">$28</div></div>
+      <div class="menu-item"><div><div class="mi-name">Nasi goreng</div><div class="mi-desc">Jasmine rice, stir-fried chicken &amp; prawn, garlic, chilli, shallots, sweet soy, fresh lime, fried egg &nbsp;<span class="mi-tag">(I)</span></div></div><div class="mi-price">$28</div></div>
+    </div>
+
+    <div id="signatures" class="menu-panel">
+      <div class="menu-item"><div><div class="mi-name">Tacos (2) — Crispy fish</div><div class="mi-desc">Two large tacos with slaw, salsa, chipotle mayo &amp; fresh lime &nbsp;<span class="mi-tag">(I)</span></div></div><div class="mi-price">$26</div></div>
+      <div class="menu-item"><div><div class="mi-name">Tacos (2) — Grilled steak</div><div class="mi-desc">Two large tacos with slaw, salsa, chipotle mayo &amp; fresh lime</div></div><div class="mi-price">$28</div></div>
+      <div class="menu-item"><div><div class="mi-name">Pork porchetta</div><div class="mi-desc">Crisp-finished porchetta, mash, seasonal greens, house jus</div></div><div class="mi-price">$34</div></div>
+      <div class="menu-item"><div><div class="mi-name">Chicken, prawn &amp; avocado</div><div class="mi-desc">Grilled chicken, garlic prawns, avocado, chips &amp; salad &nbsp;<span class="mi-tag">GF (I)</span></div></div><div class="mi-price">$34</div></div>
+      <div class="menu-item"><div><div class="mi-name">Fish of the day</div><div class="mi-desc">See the specials board for today's catch &nbsp;<span class="mi-tag">(M)</span></div></div><div class="mi-price">Market</div></div>
+      <div class="menu-item"><div><div class="mi-name">King prawn spaghetti</div><div class="mi-desc">Garlic, chilli &amp; tomato &nbsp;<span class="mi-tag">(I)</span></div></div><div class="mi-price">$32</div></div>
+      <div class="menu-item"><div><div class="mi-name">Greek lamb pita</div><div class="mi-desc">Local grilled pita, tzatziki, confit tomato, feta &amp; mint</div></div><div class="mi-price">$29</div></div>
+      <div class="menu-item"><div><div class="mi-name">Seafood platter</div><div class="mi-desc">Fisherman's basket plus fresh prawns, garlic buttered bug, oysters natural or Kilpatrick &nbsp;<span class="mi-tag">(M)</span></div></div><div class="mi-price">one $49 / two $75</div></div>
     </div>
 
     <div id="grill" class="menu-panel">
-      <div class="menu-item"><div><div class="mi-name">Fresh grilled fish of the day</div><div class="mi-desc">Mash, greens, beurre blanc</div></div><div class="mi-price">Market</div></div>
-      <div class="menu-item"><div><div class="mi-name">250g Rump</div><div class="mi-desc">Chips & salad or mash & veg, choice of sauce</div></div><div class="mi-price">$29</div></div>
-      <div class="menu-item"><div><div class="mi-name">300g Rib fillet</div></div><div class="mi-price">$42</div></div>
-      <div class="menu-item"><div><div class="mi-name">400g Sirloin</div></div><div class="mi-price">$36</div></div>
-      <div class="menu-item"><div><div class="mi-name">Pork belly porchetta</div><div class="mi-desc">Char-grilled, oven finished, pan jus</div></div><div class="mi-price">$32</div></div>
-      <div class="menu-item"><div><div class="mi-name">Add a topper — Garlic cream prawns</div></div><div class="mi-price">+$8</div></div>
-      <div class="menu-item"><div><div class="mi-name">Add a topper — Salt & pepper squid</div></div><div class="mi-price">+$8</div></div>
+      <div class="menu-item"><div><div class="mi-name">250g Nolan Reserve Rump</div><div class="mi-desc">Chips &amp; salad or mash &amp; veg, choice of sauce &nbsp;<span class="mi-tag">GF</span></div></div><div class="mi-price">$32</div></div>
+      <div class="menu-item"><div><div class="mi-name">300g Sirloin</div><div class="mi-desc">Chips &amp; salad or mash &amp; veg, choice of sauce &nbsp;<span class="mi-tag">GF</span></div></div><div class="mi-price">$39</div></div>
+      <div class="menu-item"><div><div class="mi-name">500g Wagyu Ribeye on the bone</div><div class="mi-desc">Chips &amp; salad or mash &amp; veg, choice of sauce &nbsp;<span class="mi-tag">GF</span></div></div><div class="mi-price">$46</div></div>
+      <div class="menu-item"><div><div class="mi-name">Sauces</div><div class="mi-desc">Mushroom, pepper, Diane, gravy or garlic cream</div></div><div class="mi-price">included</div></div>
+      <div class="menu-item"><div><div class="mi-name">Add a topper — Garlic prawns (3pc)</div><div class="mi-desc"><span class="mi-tag">(I)</span></div></div><div class="mi-price">+$6</div></div>
+      <div class="menu-item"><div><div class="mi-name">Add a topper — Salt &amp; pepper squid (4pc)</div><div class="mi-desc"><span class="mi-tag">(I)</span></div></div><div class="mi-price">+$8</div></div>
+      <div class="menu-item"><div><div class="mi-name">Steak weights are before cooking</div></div><div class="mi-price"></div></div>
+    </div>
+
+    <div id="favourites" class="menu-panel">
+      <div class="menu-item"><div><div class="mi-name">Chicken schnitzel</div><div class="mi-desc">Chips &amp; salad</div></div><div class="mi-price">$26</div></div>
+      <div class="menu-item"><div><div class="mi-name">Chicken parmigiana</div><div class="mi-desc">Napoli, bacon &amp; cheese, chips &amp; salad</div></div><div class="mi-price">$29</div></div>
+      <div class="menu-item"><div><div class="mi-name">Meat lover parmigiana</div><div class="mi-desc">Salami, chorizo, bacon, onion, cheese, chips &amp; salad</div></div><div class="mi-price">$30</div></div>
+      <div class="menu-item"><div><div class="mi-name">Crunchy battered whiting</div><div class="mi-desc">Chips, salad, tartare &amp; lemon &nbsp;<span class="mi-tag">DF (I)</span></div></div><div class="mi-price">$28</div></div>
+      <div class="menu-item"><div><div class="mi-name">Fisherman's basket</div><div class="mi-desc">Tempura reef fish, squid rings, prawns, crumbed scallops, chips, salad, tartare, lemon &nbsp;<span class="mi-tag">(I)</span></div></div><div class="mi-price">$35</div></div>
+      <div class="menu-item"><div><div class="mi-name">Nachos deluxe</div><div class="mi-desc">Mexican beans, jalapeños, guacamole, salsa, cheese &amp; sour cream · add pulled beef +$6 &nbsp;<span class="mi-tag">V</span></div></div><div class="mi-price">$25</div></div>
+      <div class="menu-item"><div><div class="mi-name">Add a sauce</div><div class="mi-desc">Mushroom, pepper, Diane, garlic cream or gravy</div></div><div class="mi-price">+$3</div></div>
     </div>
 
     <div id="burgers" class="menu-panel">
-      <div class="menu-item"><div><div class="mi-name">The Riv double smash</div><div class="mi-desc">Two beef patty's, tomato, red onion, lettuce, pickles, American cheese, Riv burger sauce</div></div><div class="mi-price">$26</div></div>
-      <div class="menu-item"><div><div class="mi-name">Southern fried chicken</div><div class="mi-desc">Crispy southern fried chicken, bacon, lettuce, tomato, cheese, burger sauce</div></div><div class="mi-price">$26</div></div>
-      <div class="menu-item"><div><div class="mi-name">Veggie burger</div><div class="mi-desc">Chickpea & lentil patty, lettuce, tomato, cheese, beetroot hummus, aioli</div></div><div class="mi-price">$24</div></div>
-      <div class="menu-item"><div><div class="mi-name">Philly cheese steak</div><div class="mi-desc">Turkish, marinated sirloin, grilled capsicum, onion, tomato, two cheeses, lettuce, BBQ aioli</div></div><div class="mi-price">$26</div></div>
+      <div class="menu-item"><div><div class="mi-name">Riv smash burger</div><div class="mi-desc">Angus beef patty, cheese, lettuce, tomato, pickles, Riv burger sauce</div></div><div class="mi-price">$26</div></div>
+      <div class="menu-item"><div><div class="mi-name">Southern fried chicken</div><div class="mi-desc">Crispy southern fried chicken, bacon, lettuce, tomato, cheese, burger sauce</div></div><div class="mi-price">$28</div></div>
+      <div class="menu-item"><div><div class="mi-name">Philly cheese steak</div><div class="mi-desc">Marinated sirloin, grilled capsicum, onion, tomato, two cheeses, lettuce, BBQ aioli</div></div><div class="mi-price">$28</div></div>
+      <div class="menu-item"><div><div class="mi-name">Veggie burger</div><div class="mi-desc">Chickpea &amp; lentil patty, lettuce, tomato, cheese, beetroot hummus, aioli &nbsp;<span class="mi-tag">V</span></div></div><div class="mi-price">$25</div></div>
+      <div class="menu-item"><div><div class="mi-name">Extras</div><div class="mi-desc">Extra patty +$6 · bacon +$3 · pineapple +$2 · avocado +$4 · GF bun +$2</div></div><div class="mi-price"></div></div>
+      <div class="menu-item"><div><div class="mi-name">All burgers on potato buns, served with chips</div></div><div class="mi-price"></div></div>
     </div>
 
     <div id="pizzas" class="menu-panel">
-      <div class="menu-item"><div><div class="mi-name">Margherita</div><div class="mi-desc">Napoli, confit garlic, mozzarella, basil</div></div><div class="mi-price">$22</div></div>
-      <div class="menu-item"><div><div class="mi-name">Meat lovers</div><div class="mi-desc">Napoli, chorizo, salami, ham, chicken, onion, cheese, BBQ</div></div><div class="mi-price">$26</div></div>
-      <div class="menu-item"><div><div class="mi-name">Supreme</div><div class="mi-desc">Napoli, salami, capsicum, onion, olives, pineapple, mushrooms, cheese</div></div><div class="mi-price">$26</div></div>
-      <div class="menu-item"><div><div class="mi-name">Chicken delight</div><div class="mi-desc">Garlic confit, chicken, bacon, onion, mushroom, cheese, aioli</div></div><div class="mi-price">$25</div></div>
-      <div class="menu-item"><div><div class="mi-name">Prawn & chilli</div><div class="mi-desc">Napoli, prawns, fresh chilli, onion, cheese</div></div><div class="mi-price">$28</div></div>
-      <div class="menu-item"><div><div class="mi-name">Hawaiian</div><div class="mi-desc">Napoli, smoked ham, pineapple, cheese</div></div><div class="mi-price">$24</div></div>
-      <div class="menu-item"><div><div class="mi-name">Pepperoni</div><div class="mi-desc">Napoli, pepperoni, cheese</div></div><div class="mi-price">$24</div></div>
+      <div class="menu-item"><div><div class="mi-name">Meat lovers</div><div class="mi-desc">Napoli, chorizo, salami, bacon, chicken, onion, cheese, BBQ</div></div><div class="mi-price">$30</div></div>
+      <div class="menu-item"><div><div class="mi-name">Supreme</div><div class="mi-desc">Napoli, salami, capsicum, onion, olives, pineapple, mushrooms, cheese</div></div><div class="mi-price">$28</div></div>
+      <div class="menu-item"><div><div class="mi-name">Chicken delight</div><div class="mi-desc">Garlic confit, chicken, bacon, onion, mushroom, cheese, aioli</div></div><div class="mi-price">$28</div></div>
+      <div class="menu-item"><div><div class="mi-name">Mediterranean</div><div class="mi-desc">Napoli, roast pumpkin, capsicum, red onion, olives, feta, cheese &nbsp;<span class="mi-tag">V</span></div></div><div class="mi-price">$28</div></div>
+      <div class="menu-item"><div><div class="mi-name">GF bases available</div></div><div class="mi-price">+$4</div></div>
     </div>
 
     <div id="kids" class="menu-panel">
-      <div class="menu-item"><div><div class="mi-name">Cheeseburger & chips</div></div><div class="mi-price">$12</div></div>
-      <div class="menu-item"><div><div class="mi-name">Fish & chips</div></div><div class="mi-price">$12</div></div>
-      <div class="menu-item"><div><div class="mi-name">Chicken dino nuggets</div></div><div class="mi-price">$12</div></div>
+      <div class="menu-item"><div><div class="mi-name">Cheeseburger &amp; fries</div></div><div class="mi-price">$12</div></div>
+      <div class="menu-item"><div><div class="mi-name">Fish &amp; fries</div><div class="mi-desc"><span class="mi-tag">(I)</span></div></div><div class="mi-price">$12</div></div>
+      <div class="menu-item"><div><div class="mi-name">Chicken dino nuggets &amp; fries</div></div><div class="mi-price">$12</div></div>
+      <div class="menu-item"><div><div class="mi-name">Mini Hawaiian pizza &amp; fries</div></div><div class="mi-price">$12</div></div>
       <div class="menu-item"><div><div class="mi-name">Beef or Napoli pasta</div></div><div class="mi-price">$12</div></div>
-      <div class="menu-item"><div><div class="mi-name">Mini Hawaiian pizza</div></div><div class="mi-price">$12</div></div>
+      <div class="menu-item"><div><div class="mi-name">All kids meals include a Kids Pack</div></div><div class="mi-price"></div></div>
+      <div class="menu-item"><div><div class="mi-name">Churros</div><div class="mi-desc">Dulce de leche &nbsp;<span class="mi-tag">V</span></div></div><div class="mi-price">$14</div></div>
+      <div class="menu-item"><div><div class="mi-name">Choc brownie</div><div class="mi-desc">Vanilla ice cream &nbsp;<span class="mi-tag">V</span></div></div><div class="mi-price">$14</div></div>
     </div>
-    <p class="menu-note">GF gluten free · GFO gluten free option · DF dairy free · V vegetarian · VG vegan. We use Australian and imported seafoods.</p>
+
+    <div id="specials" class="menu-panel">
+      <div class="menu-item"><div><div class="mi-name">Lunch special — Chicken schnitzel</div><div class="mi-desc">Chips &amp; salad · lunch till 3pm</div></div><div class="mi-price">$18</div></div>
+      <div class="menu-item"><div><div class="mi-name">Lunch special — Battered whiting</div><div class="mi-desc">Chips &amp; salad · lunch till 3pm &nbsp;<span class="mi-tag">(I)</span></div></div><div class="mi-price">$18</div></div>
+      <div class="menu-item"><div><div class="mi-name">Lunch special — Lamb cutlets</div><div class="mi-desc">Chips &amp; salad · lunch till 3pm</div></div><div class="mi-price">$21</div></div>
+      <div class="menu-item"><div><div class="mi-name">Lunch special — B.L.T.</div><div class="mi-desc">Bacon, lettuce, tomato toasted sandwich with chips · lunch till 3pm</div></div><div class="mi-price">$19</div></div>
+      <div class="menu-item"><div><div class="mi-name">Monday — Steak night</div></div><div class="mi-price">$19</div></div>
+      <div class="menu-item"><div><div class="mi-name">Tuesday — Schnitzel night</div></div><div class="mi-price">$16</div></div>
+      <div class="menu-item"><div><div class="mi-name">Wednesday — Pasta night</div></div><div class="mi-price">$15</div></div>
+    </div>
+
+    <p class="menu-note">GF gluten free · DF dairy free · V vegetarian. Seafood origin: (A) Australian · (I) imported · (M) mixed. Summer 2026 menu — lunch till 3pm, dinner nightly.</p>
   </div>
 </div>
 
